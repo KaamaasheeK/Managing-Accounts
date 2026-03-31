@@ -1,0 +1,209 @@
+/* ── REPORTS PAGE ──────────────────────────────── */
+.reports-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ── STAT TILES ────────────────────────────────── */
+.report-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.stat-tile {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+.stat-num {
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-family: 'DM Mono', monospace;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.stat-num.green { color: var(--accent-green); }
+.stat-num.red { color: var(--accent-red); }
+.stat-lbl {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── BAR CHART ─────────────────────────────────── */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  min-height: 180px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+  padding: 0 4px 8px;
+}
+
+.bar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 60px;
+}
+
+.bar-pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 160px;
+}
+
+.bar-col {
+  display: flex;
+  align-items: flex-end;
+  height: 160px;
+}
+
+.bar {
+  width: 20px;
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+  position: relative;
+  transition: height 0.5s cubic-bezier(0.4,0,0.2,1);
+  cursor: pointer;
+}
+.bar:hover .bar-tooltip { display: block; }
+.income-bar {
+  background: linear-gradient(to top, var(--accent-green), rgba(34,211,160,0.5));
+}
+.expense-bar {
+  background: linear-gradient(to top, var(--accent-red), rgba(242,92,122,0.5));
+}
+
+.bar-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface-3);
+  border: 1px solid var(--border-bright);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.68rem;
+  font-family: 'DM Mono', monospace;
+  color: var(--text-primary);
+  white-space: nowrap;
+  z-index: 10;
+}
+.bar-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: var(--surface-3);
+}
+
+.bar-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-family: 'DM Mono', monospace;
+  white-space: nowrap;
+}
+
+/* ── BREAKDOWN ROW ─────────────────────────────── */
+.report-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.breakdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.breakdown-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 120px;
+  flex-shrink: 0;
+}
+.breakdown-icon { font-size: 1rem; }
+.breakdown-name {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breakdown-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.breakdown-bar-track {
+  flex: 1;
+  height: 7px;
+  background: var(--surface-2);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.breakdown-bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+
+.breakdown-pct {
+  font-size: 0.7rem;
+  font-family: 'DM Mono', monospace;
+  color: var(--text-muted);
+  width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.breakdown-amt {
+  font-size: 0.75rem;
+  font-family: 'DM Mono', monospace;
+  color: var(--text-secondary);
+  width: 80px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── RESPONSIVE ────────────────────────────────── */
+@media (max-width: 1000px) {
+  .report-stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .report-row-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .report-stats-row { grid-template-columns: 1fr 1fr; }
+}
